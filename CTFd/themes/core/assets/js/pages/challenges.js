@@ -156,12 +156,13 @@ function renderSubmissionResponse(response) {
   });
 
   if (result.status === "authentication_required") {
-    window.location =
-      CTFd.config.urlRoot +
-      "/login?next=" +
-      CTFd.config.urlRoot +
-      window.location.pathname +
-      window.location.hash;
+    const loginUrl = new URL(window.location.origin);
+    loginUrl.pathname = CTFd.config.urlRoot + "/login";
+    loginUrl.searchParams.set(
+      "next",
+      window.location.origin + window.location.pathname + window.location.hash
+    );
+    window.location = loginUrl.href;
     return;
   } else if (result.status === "incorrect") {
     // Incorrect key
