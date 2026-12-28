@@ -5,6 +5,7 @@ import datetime
 import hashlib
 import random
 import argparse
+import secrets
 
 from CTFd import create_app
 from CTFd.cache import clear_config, clear_standings, clear_pages
@@ -166,7 +167,7 @@ if __name__ == "__main__":
             name = gen_team_name()
             if name not in used:
                 used.append(name)
-                team = Teams(name=name, password="password")
+                team = Teams(name=name, password=secrets.token_urlsafe(32))
                 if random_chance():
                     team.affiliation = gen_affiliation()
                 if random_chance():
